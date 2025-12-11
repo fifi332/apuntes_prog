@@ -35,8 +35,15 @@ class pedido:
         self.cliente = cliente
         self.data = data
 
+    def getData(self):
+        return self.data
+
+    def getCliente(self):
+        return self.cliente
+
     def engadirProduto(self, produto, cantidade):
-        self.lista_produtos.append((produto, cantidade))
+        if produto.decrementarStock(cantidade):
+            self.lista_produtos.append((produto, cantidade))
 
     def eliminarProduto(self, produto):
         self.lista_produtos.remove(produto)
@@ -46,6 +53,24 @@ class pedido:
         for produto, cantidade in self.lista_produtos:
             total += produto.prezo * cantidade
         return total
+
+#otraforma
+    #def calcularPrezoTolal(self):
+    #   total = 0
+    #   for entrada in self.listaPedido:
+    #       total = total + entrada[1] * entrada[0].getprezo()
+    #
+    #comprobar:
+    #
+    #p=Pedido (cliente ('Manu','aaa@gmail.com',...)0)
+    #peras=Produto('Pera',2.5,100)
+    #laranxas=Produto('laran',2,100)
+    #
+    #p.engadirProduto(Pera,2)
+    #p.engadirProduto (laran,5)
+    #
+    #print(p.calculoPrezoTotal())
+
 
     def calculoIVE(self, ive=0.21):
         return self.calculoPrezoTotal() * ive
